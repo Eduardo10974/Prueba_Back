@@ -7,7 +7,11 @@ const cors = require('cors');
 const app = express();
 
 // Middlewares
-app.use(cors());
+app.use(cors({
+  origin: ['https://dynamic-mochi-b33c44.netlify.app'], // URL de tu frontend
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  credentials: true, // Si necesitas cookies o autenticación
+}));
 app.use(express.json()); // Esto es necesario
 
 // Routes
